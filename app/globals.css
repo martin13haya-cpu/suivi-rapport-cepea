@@ -1,9 +1,6 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+:root { --background: #f5f7fb; --foreground: #1e293b; }
 
 @theme inline {
   --color-background: var(--background);
@@ -12,15 +9,74 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif; }
+
+.print-form {
+  display: none;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media print {
+  .app-shell {
+    display: none !important;
+  }
+
+  .print-form {
+    display: block !important;
+    color: #000;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    padding: 14mm;
+  }
+
+  .print-header {
+    display: grid;
+    grid-template-columns: 105px 1fr 150px;
+    align-items: center;
+    border: 1px solid #000;
+    padding: 8px;
+  }
+
+  .print-header img { max-height: 80px; max-width: 90px; object-fit: contain; }
+  .print-header h1, .print-header p { margin: 2px 0; }
+  .print-header h1 { font-size: 13pt; }
+
+  .print-meta, .print-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+    border: 1px solid #000;
+    border-top: 0;
+    padding: 9px;
+  }
+
+  .print-meta span:last-child { grid-column: span 2; }
+
+  .print-form h2 {
+    margin: 14px 0 0;
+    border: 1px solid #000;
+    background: #e5e7eb;
+    font-size: 10pt;
+    padding: 6px;
+  }
+
+  .print-form table { width: 100%; border-collapse: collapse; }
+
+  .print-form th, .print-form td {
+    border: 1px solid #000;
+    min-height: 26px;
+    padding: 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .print-form th:not(:first-child), .print-form td:not(:first-child) {
+    text-align: center;
+    width: 8%;
+  }
+
+  .print-form th:last-child, .print-form td:last-child { width: 22%; }
+  .print-form .section-row td { background: #f1f5f9; font-weight: 700; text-align: left; }
+  .print-notes { border: 1px solid #000; border-top: 0; height: 75px; }
 }
